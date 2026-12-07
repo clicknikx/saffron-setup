@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saffron setup questions</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="About 10 minutes: tell us what you already have for the automations, and send your answers on WhatsApp.">
+<meta property="og:title" content="Saffron · setup questions">
+<meta property="og:description" content="About 10 minutes: tell us what you already have for the automations, and send your answers on WhatsApp.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://clicknikx.github.io/saffron-setup/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm and practical, a consultant's intake sheet in plain words; no jargon, no pressure
+   IDEA: a kitchen order ticket (KOT): every tap adds a line to the setup ticket that goes back on WhatsApp
+   PICTURE: the form itself, with a live readiness ladder (Free check to Phase 4) beside it
+   COLOUR and TYPE: Saffron's own ink #17142b and saffron #ff9f1c field; status green, amber, red, grey; Plus Jakarta Sans
+   LAYOUT: saffron band; sticky ladder left on wide screens, one calm column of questions; ticket and send at the end */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#14111f);--ink:light-dark(#17142b,#f3f0fa);--ink2:light-dark(#4a4566,#cdc7e0);--ink3:light-dark(#6a6585,#a49fbb);
+--line:light-dark(rgba(23,20,43,.1),rgba(255,255,255,.1));--line2:light-dark(rgba(23,20,43,.2),rgba(255,255,255,.22));
+--card:light-dark(#ffffff,#1b1729);--soft:light-dark(#f6f3fb,#241f37);--paper:light-dark(#fffaf1,#221d33);
+--saf:#ff9f1c;--wa:#0f7a3e;
+--ok:light-dark(#0a7a43,#5ad69a);--okbg:light-dark(#e3f6ec,#123526);
+--ar:light-dark(#935600,#ffc15c);--arbg:light-dark(#fff1d6,#3a2a0e);
+--gp:light-dark(#c0302f,#ff8f8f);--gpbg:light-dark(#ffe4e4,#3d1618);
+--as:light-dark(#4a4566,#cdc7e0);--asbg:light-dark(#eeeaf6,#2b2641);
+--fo:#22b07d;--fa:#f5a524;--fg:#e5484d;--fu:#a29db8}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Plus Jakarta Sans',ui-sans-serif,system-ui,sans-serif;overflow-x:clip}
+.top{background:var(--saf);color:#17142b;padding:clamp(24px,4vw,44px) max(5vw,16px) clamp(22px,3vw,34px)}
+.top .hin{max-width:1180px;margin:auto}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:15px}
+h1{font-size:clamp(32px,4.6vw,46px);line-height:1.05;font-weight:800;letter-spacing:-.02em;margin:16px 0 12px;max-width:17em;text-wrap:balance}
+.lede{max-width:64ch;font-size:17px;margin:0 0 16px}
+.mbar{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px;padding:10px max(5vw,16px);background:var(--bg);border-bottom:1px solid var(--line);font-size:14px;font-weight:600}
+.mbar .mt{flex:1;margin:0}.mbar a{color:var(--ink);white-space:nowrap}
+.wrap{max-width:1180px;margin:0 auto;padding:28px max(5vw,16px) 56px;display:grid;gap:36px}
+@media(min-width:960px){.wrap{grid-template-columns:280px minmax(0,1fr)}.side{position:sticky;top:20px;align-self:start}.mbar{display:none}}
+@media(max-width:959px){.side{display:none}}
+.ladder h2{font-size:20px;margin:0;line-height:1.2}
+.ls{color:var(--ink3);font-size:14px;margin:4px 0 12px}
+.ladder ol{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.ladder button{all:unset;box-sizing:border-box;display:grid;gap:3px;width:100%;padding:11px 12px;border-radius:14px;cursor:pointer}
+.ladder button:hover{background:var(--soft)}.ladder button:focus-visible{outline:3px solid var(--saf)}
+.ln{font-weight:800;font-size:15px}.ld{font-size:13px;color:var(--ink3);line-height:1.35}.lc{font-size:13px;color:var(--ink2);font-weight:600}
+.mt{display:flex;height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:5px}
+.mt i{display:block;height:100%;transition:width .45s cubic-bezier(.16,1,.3,1)}
+i.o{background:var(--fo)}i.c{background:var(--fa)}i.g{background:var(--fg)}i.u{background:var(--fu)}
+.lg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--ink2);margin:14px 0 0}
+.lg span{display:inline-flex;align-items:center;gap:6px}.lg i{width:10px;height:10px;border-radius:3px}
+.sec{border:1px solid var(--line);border-radius:20px;padding:22px clamp(16px,3vw,30px) 8px;margin:0 0 18px;background:var(--card)}
+.sh{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.chip{font-size:13px;font-weight:700;padding:3px 10px;border-radius:99px;background:var(--soft);white-space:nowrap}
+.chip.free{background:var(--saf);color:#17142b}
+.sc{font-size:13px;color:var(--ink3);margin-left:auto}
+.sec h2{font-size:24px;line-height:1.2;margin:10px 0 6px;font-weight:800}
+.why{color:var(--ink2);margin:0 0 6px;max-width:64ch}
+summary{list-style:none;cursor:pointer;padding-bottom:14px}summary::-webkit-details-marker{display:none}
+summary:focus-visible{outline:3px solid var(--saf);outline-offset:4px;border-radius:8px}
+.can{font-size:13px;color:var(--ink3)}
+.more{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:12px;border:1.5px solid var(--line2);font-weight:700;font-size:15px}
+details[open] .more{display:none}
+.q{padding:18px 0;border-top:1px solid var(--line)}
+.qh{display:flex;gap:8px 10px;align-items:baseline;flex-wrap:wrap}
+.qt{font-weight:700;font-size:17px;flex:1 1 18em;line-height:1.35}
+.qn{color:var(--ink3);font-size:14px;margin:4px 0 0;max-width:64ch}
+.tag{font-size:13px;font-weight:700;padding:2px 10px;border-radius:99px;white-space:nowrap}.tag:empty{display:none}
+[data-s=o]{background:var(--okbg);color:var(--ok)}[data-s=c]{background:var(--arbg);color:var(--ar)}[data-s=g]{background:var(--gpbg);color:var(--gp)}[data-s=u]{background:var(--asbg);color:var(--as)}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.op{position:relative;display:inline-flex}
+.op input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer;width:100%;height:100%}
+.op span{display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:9px 15px;border:1.5px solid var(--line2);border-radius:12px;font-size:15px;font-weight:600;background:var(--bg);line-height:1.3}
+.op span::before{content:"";width:16px;height:16px;flex:none;border:1.5px solid currentColor;border-radius:50%;opacity:.7}
+.op input[type=checkbox]+span::before{border-radius:5px}
+.op input:hover+span{border-color:var(--ink3)}
+.op input:checked+span{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.op input:checked+span::before{opacity:1;border-color:var(--saf);background:var(--saf);box-shadow:inset 0 0 0 3px var(--ink)}
+.op input[type=checkbox]:checked+span::before{box-shadow:none;background:var(--saf) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-7' fill='none' stroke='%2317142b' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/12px no-repeat}
+.op input:focus-visible+span{outline:3px solid var(--saf);outline-offset:2px}
+.op.none span{border-style:dashed}
+.in{display:block;width:100%;margin-top:10px;font:inherit;font-size:16px;padding:11px 14px;border:1.5px solid var(--line2);border-radius:12px;background:var(--bg);color:var(--ink);min-height:48px}
+.in[type=number]{max-width:200px}textarea.in{resize:vertical}
+.in.ox{border-style:dashed;min-height:44px;font-size:15px}
+.in:focus{outline:3px solid var(--saf);outline-offset:1px}
+.end{padding-top:12px}.end h2{font-size:28px;line-height:1.15;margin:0 0 6px;font-weight:800}.end>p{color:var(--ink2);margin:0 0 18px;max-width:62ch}
+.tk{background:var(--paper);border-radius:8px 8px 0 0;padding:24px clamp(18px,3vw,30px) 34px;box-shadow:0 22px 44px -28px rgba(23,20,43,.45);max-width:640px;
+-webkit-mask:radial-gradient(circle at 9px 100%,#0000 6px,#000 6.5px) 0 0/18px 100%;mask:radial-gradient(circle at 9px 100%,#0000 6px,#000 6.5px) 0 0/18px 100%}
+.tkh{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline;padding-bottom:12px;border-bottom:1.5px dashed var(--line2)}
+.tkh b{font-size:20px;font-weight:800}.tkh span{color:var(--ink3);font-size:14px;white-space:nowrap}
+.who{padding:12px 0;border-bottom:1.5px dashed var(--line2);font-size:15px}.who:empty{display:none}
+.tr{display:flex;justify-content:space-between;gap:12px;padding:7px 0;font-size:15px}.tr span:last-child{font-weight:700;text-align:right}
+.tk h3{font-size:15px;margin:16px 0 6px;padding-top:14px;border-top:1.5px dashed var(--line2);display:flex;align-items:center;gap:8px}
+.tk h3 i{width:10px;height:10px;border-radius:3px;flex:none}
+.tk ul{margin:0;padding:0;list-style:none;display:grid;gap:6px;font-size:15px}
+.tk li{display:flex;gap:10px;align-items:baseline}.pc{font-size:12px;font-weight:700;color:var(--ink3);white-space:nowrap;min-width:5.6em}
+.empty-t{color:var(--ink3);padding-top:14px;margin:0}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:48px;padding:11px 20px;border-radius:14px;font:inherit;font-weight:700;font-size:16px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;text-decoration:none}
+.btn:focus-visible{outline:3px solid var(--saf);outline-offset:2px}
+.btn.wa{background:var(--wa);border-color:var(--wa);color:#fff}.btn.ghost{border-color:var(--line2);color:var(--ink2)}
+.hint{font-size:14px;color:var(--ink3);margin:10px 0 0}
+#raw{margin-top:16px;max-width:640px}#raw summary{padding:0;font-weight:600;color:var(--ink2);font-size:15px}
+#txt{width:100%;min-height:220px;margin-top:10px;font:14px/1.5 ui-monospace,Consolas,monospace;padding:12px;border-radius:12px;border:1.5px solid var(--line2);background:var(--soft);color:var(--ink)}
+.foot{max-width:1180px;margin:0 auto;padding:0 max(5vw,16px) 40px;color:var(--ink3);font-size:13px}
+@media(max-width:600px){.sec h2{font-size:21px}.qt{font-size:16px}.op span{font-size:14px;padding:9px 13px}.btn{flex:1 1 100%}}
+@media(prefers-reduced-motion:reduce){.mt i{transition:none}}
+</style>
+</head>
+<body>
+<header class="top"><div class="hin">
+<div class="brand"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#17142b"/><g stroke="#ff9f1c" stroke-width="2.4" stroke-linecap="round" fill="none"><path d="M16 26c0-6 0-10-1-16"/><path d="M16 26c-1-5-4-8-8-11"/><path d="M16 26c1-5 4-8 8-11"/></g><g fill="#ff9f1c"><circle cx="15" cy="9" r="2.2"/><circle cx="7.6" cy="14" r="2.2"/><circle cx="24.4" cy="14" r="2.2"/></g></svg>Saffron · Revenue OS</div>
+<h1>Tell us what you have. We’ll set up the rest.</h1>
+<p class="lede">These questions show us what’s already in place for the automations: sales data, Zomato and Swiggy payouts, WhatsApp, payments and social media. Tap whatever is true today. “Not sure” is a fine answer. It takes about 10 minutes.</p>
+</div></header>
+<div class="mbar" id="mb"><span id="mbt">0 answered</span><span class="mt" id="mbm" aria-hidden="true"></span><a href="#end">See ticket</a></div>
+<main class="wrap">
+<aside class="side"><div class="ladder" id="lad"></div></aside>
+<div>
+<form id="f" novalidate></form>
+<section class="end" id="end">
+<h2>Your setup ticket</h2>
+<p>It fills in as you answer: what’s ready, what you’ll arrange, and what we should talk through. Send it to us when you’re done, even if some answers are blank.</p>
+<div class="tk" id="tk"></div>
+<div class="acts">
+<a class="btn wa" id="wa" href="https://wa.me/" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.5-.3z"/></svg>Send answers on WhatsApp</a>
+<button type="button" class="btn" id="cp">Copy answers</button>
+<button type="button" class="btn ghost" id="rs">Start over</button>
+</div>
+<p class="hint">WhatsApp opens with your answers already typed. Choose our chat and press send.</p>
+<details id="raw"><summary>See the text that will be sent</summary><textarea id="txt" readonly aria-label="Answers as text"></textarea></details>
+</section>
+</div>
+</main>
+<p class="foot">Saffron · Revenue OS · setup questions. Your answers stay in this browser until you send them.</p>
+<script>
+{
+const TO='';
+const PH=[
+{id:'free',n:'Free check',s:'Free check',d:'3 months of files checked for missed money'},
+{id:'p1',n:'Phase 1 · Start',s:'Phase 1',d:'Numbers read on their own, payout checks, 6 AM summary'},
+{id:'p2',n:'Phase 2 · Grow',s:'Phase 2',d:'Every client, daily owner reports, every channel'},
+{id:'p3',n:'Phase 3 · Client app',s:'Phase 3',d:'Client logins, owner P&L, UPI autopay'},
+{id:'p4',n:'Phase 4 · Studio',s:'Phase 4',d:'Posts, reels and review replies per restaurant'}];
+const S=[
+{id:'you',t:'About your agency',w:'So we size the setup right.',q:[
+{id:'name',k:'text',t:'Your name',s:'Name',ph:'e.g. Aman'},
+{id:'role',k:'one',t:'Your role',s:'Role',x:'Another role? Type it, e.g. Account manager',o:['Founder','Co-founder','Operations','Accounts']},
+{id:'clients',k:'num',t:'Restaurant clients you handle today',s:'Clients',ph:'e.g. 40'},
+{id:'outlets',k:'num',t:'Outlets across all those clients',s:'Outlets',ph:'e.g. 65'},
+{id:'cities',k:'many',t:'Cities',s:'Cities',o:['Delhi','Gurugram','Noida','Ghaziabad','Faridabad','Outside NCR']},
+{id:'reach',k:'one',t:'Best way to reach you during setup',s:'Reach on',o:['WhatsApp','Phone call','Email','Meet in person']}]},
+{id:'check',p:'free',t:'The free money-leak check',w:'We go through 3 months of files for 2–3 of your clients and show any short payouts or wrong commission, in rupees. You pay nothing for this.',q:[
+{id:'pick',k:'text',t:'Which 2–3 clients should we check?',s:'Clients to check',ph:'Ones with good Zomato and Swiggy sales'},
+{id:'files',k:'have',t:'For those clients, which 3-month files can you share?',s:'Files',a:'Files for the check: ',x:'Other files? Type them, e.g. bank statements, GST invoices',o:['Zomato settlement reports','Zomato business reports','Swiggy payout statements','POS sales exports','The numbers you reported to those clients']},
+{id:'rates',k:'one',t:'Do you know the commission and discount share each of them agreed with Zomato and Swiggy?',n:'Without the agreed rates we can’t prove an over-charge.',s:'Agreed rates',a:'Agreed commission and discount-share rates',o:['Yes, written down|o','Can get them from the owners|c','No|g','Not sure|u']}]},
+{id:'pos',p:'p1',t:'Sales data from the billing system',w:'Yesterday’s sales, by channel, come from the POS. With read access, the 6 AM report runs by itself.',q:[
+{id:'posname',k:'many',t:'Which billing / POS do your clients use?',s:'POS',x:'Another POS? Type its name',o:['Petpooja','Posist (Restroworks)','UrbanPiper','Rista','DotPe','No POS']},
+{id:'sync',k:'one',t:'Do Zomato and Swiggy orders come into the POS at most outlets?',s:'Orders in POS',x:'Add a detail, e.g. which outlets',a:'Check which outlets get Zomato and Swiggy orders in the POS',o:['Yes, at most|o','At some outlets|c','No, they stay on separate tablets|g','Not sure|u']},
+{id:'api',k:'one',t:'Can you get read-only report or API access from Petpooja / Posist?',n:'The restaurant owner asks their POS account manager. It may cost a little extra.',s:'POS access',x:'Add details, e.g. API link, login or account manager’s name',a:'Ask Petpooja / Posist for read-only report or API access',o:['We already have it|o','We’ll ask the account manager|c','Only manual downloads|g','Not sure|u']},
+{id:'mail',k:'one',t:'Can the POS email a daily sales report on its own?',n:'This is the backup if API access isn’t possible.',s:'Daily POS email',x:'Add a detail, e.g. which email it goes to',a:'Switch on the POS daily report email',o:['Already set up|o','We can set it up|c','No|g','Not sure|u']}]},
+{id:'pay',p:'p1',t:'Zomato and Swiggy payouts',w:'We read the weekly settlement emails and the POS to check every payout against what was owed.',q:[
+{id:'inbox',k:'one',t:'Where do the weekly settlement emails land today?',s:'Settlement emails',a:'Find which inbox gets each outlet’s settlement emails',o:['Our agency inbox|o','Each owner’s email|c','Some here, some there|c','Not sure|u']},
+{id:'fwd',k:'one',t:'Can those emails be auto-forwarded to a Saffron inbox?',s:'Auto-forward',a:'Auto-forward settlement emails (or a 2-minute weekly upload)',o:['Yes, for most clients|o','Need each owner’s OK|c','No|g','Not sure|u']},
+{id:'login',k:'one',t:'Who looks after each client’s Zomato and Swiggy partner logins?',n:'Just so we know how you work today.',s:'Partner logins',o:['The owner','The owner, who added our team as a user','We log in with the owner’s OTP','It varies']},
+{id:'hist',k:'one',t:'How much past payout data have you saved?',s:'Saved history',a:'Collect past settlement files',o:['6 months or more|o','3 to 6 months|o','Less than 3 months|c','Nothing saved|g']},
+{id:'alert',k:'one',t:'When should a short payout raise an alert?',s:'Alert level',a:'Agree the short-payout alert level',o:['Over ₹500|o','Over 2% of the payout|o','Whichever is smaller|o','Let’s decide together|u']}]},
+{id:'list',p:'p1',t:'Clients, outlets and retainers',w:'One clean list ties every outlet to its Zomato, Swiggy and POS IDs, its owner and your account lead.',q:[
+{id:'fields',k:'have',t:'Your outlet list already has:',s:'Outlet list has',a:'Add to the outlet list: ',o:['Brand and area','Zomato restaurant ID','Swiggy restaurant ID','POS outlet ID','Owner’s name and WhatsApp','Account lead']},
+{id:'where',k:'one',t:'Where is that list kept?',s:'List kept in',a:'Put the outlet list in one sheet (we’ll share a template)',o:['Google Sheet|o','Excel|o','Our current dashboard|o','Not in one place|g']},
+{id:'ret',k:'one',t:'Retainer details: amount, due date and how each client pays',s:'Retainers',a:'One retainer sheet: amount, due date, payment mode',o:['All in one sheet|o','Spread across chats and notes|c','Not tracked yet|g']},
+{id:'paymode',k:'many',t:'How do clients pay you today?',s:'Paid by',o:['UPI','Bank transfer','Cheque','Cash']}]},
+{id:'wa',p:'p1',t:'WhatsApp reports',w:'The 6 AM summary and owner reports go out on WhatsApp from your own business number. Meta bills your account directly for messages.',q:[
+{id:'watype',k:'one',t:'Which WhatsApp do you use for business?',s:'WhatsApp now',a:'Move to the WhatsApp Business API (we’ll guide you)',o:['API through a provider (Interakt, AiSensy, Wati…)|o','WhatsApp Business app|c','Personal WhatsApp|c']},
+{id:'num',k:'one',t:'A spare phone number for the reports?',n:'It can’t be a number already used on the WhatsApp app.',s:'Spare number',a:'Get a new number for the reports',o:['Yes, we have one|o','We’ll get a new SIM|c','No|g']},
+{id:'meta',k:'one',t:'A Meta Business account verified with your GST or registration certificate?',s:'Meta Business',a:'Verify the Meta Business account',o:['Yes, verified|o','Have one, not verified|c','No account yet|c','Not sure|u']},
+{id:'who',k:'text',t:'Who should get the founders’ daily summary?',s:'Summary goes to',ph:'Names and WhatsApp numbers'},
+{id:'optin',k:'one',p:'p2',t:'Will owners be happy to get a daily WhatsApp report?',n:'WhatsApp needs each owner’s OK. One line in the welcome message covers it.',s:'Owner OK',a:'Each owner’s OK for WhatsApp reports',o:['Most will|o','We’ll ask them|c','Not sure|u']}]},
+{id:'team',p:'p1',t:'Your team and current reports',w:'So our numbers match yours from day one.',q:[
+{id:'now',k:'long',t:'Your current dashboard or report: where do its numbers come from?',s:'Current reports',ph:'e.g. we download Zomato and Swiggy reports every week into a sheet'},
+{id:'copy',k:'one',t:'Can you share a copy of what you send clients today?',s:'Sample report',a:'A copy of your current client report',o:['Yes|o','We’ll put one together|c','We don’t send one yet|o']},
+{id:'ops',k:'one',t:'One person for about 30 minutes a day during the 2-week test run?',n:'They check our numbers against yours before anything goes to clients.',s:'Ops person',a:'One ops person for the 2-week test run',o:['Yes|o','We’ll find someone|c','Hard right now|g']}]},
+{id:'more',p:'p2',t:'Other apps and sales',w:'Phase 2 adds every client and every way they sell.',q:[
+{id:'chan',k:'many',t:'Where else do your clients sell?',s:'Other channels',x:'Somewhere else? Type it',o:['District','Dineout','EazyDiner','magicpin','ONDC apps','Own website','Takeaway counter','Catering']},
+{id:'chanfiles',k:'one',t:'Can you get reports or payout files from those?',s:'Their reports',a:'Reports from the other apps',o:['Yes, by email|o','Download and upload weekly|c','No|g','Not sure|u']},
+{id:'cash',k:'one',t:'Are cash and catering sales entered in the POS?',s:'Cash & catering',a:'A simple way to record cash and catering',o:['Yes|o','In a separate register or sheet|c','Not recorded|g']}]},
+{id:'app',p:'p3',later:1,t:'Client app and payments',w:'Client logins, owner P&L and UPI autopay for your retainers.',q:[
+{id:'pg',k:'one',t:'A payment gateway in your agency’s name?',n:'The KYC is yours and money goes straight to your account. We never hold it.',s:'Payment gateway',x:'Another gateway? Type its name',a:'Open a Razorpay or Cashfree account (your KYC)',o:['Razorpay|o','Cashfree|o','Another one|o','None yet|c']},
+{id:'dom',k:'one',t:'A web address for the client app?',s:'Web address',a:'A domain for the client app',o:['We have a domain we can use|o','We’ll buy one|c','Not sure|u']},
+{id:'logo',k:'one',t:'Your logo and brand colours?',s:'Logo & colours',a:'Logo files and brand colours',o:['Have the files|o','Need them made|c']},
+{id:'legal',k:'one',t:'Terms and privacy text for client logins?',s:'Terms & privacy',a:'Terms and privacy text',o:['We have them|o','Need help with it|c']}]},
+{id:'studio',p:'p4',later:1,t:'Studio: social media and content',w:'Posts, reels and review replies in each restaurant’s own look, approved by the owner on WhatsApp.',q:[
+{id:'kit',k:'have',t:'For restaurants you make content for, you usually have:',s:'Content kit',a:'Collect from restaurants: ',o:['Logo and brand colours','Menu (PDF or photos)','Real dish photos','Instagram and Facebook handles']},
+{id:'ig',k:'one',t:'How do you get into their Instagram and Facebook pages?',s:'Page access',a:'Partner access in Meta Business for each restaurant',o:['Added as a partner in Meta Business|o','The owner shares the password|c','We don’t handle social yet|c']},
+{id:'gbp',k:'one',t:'Google Business Profile, for review replies?',s:'Google profiles',a:'Owners add you as a manager on Google Business Profile',o:['We’re a manager on most|o','On some|c','None yet|c']},
+{id:'clone',k:'one',t:'Would owners record a short video for AI reels of themselves?',n:'Needs the owner’s own recording and written consent.',s:'Owner reels',a:'Owner video and written consent for owner reels',o:['Some would|o','We’ll ask|c','Not for us|o']},
+{id:'appr',k:'one',t:'Who approves posts before they go live?',s:'Approves posts',o:['The owner','Outlet manager','Our team','It depends']}]},
+{id:'end2',t:'Anything else?',w:'Optional.',q:[
+{id:'note',k:'long',t:'Anything else we should know?',s:'Notes',ph:'Questions for us, clients to start with, timing…'}]}];
+
+const KEY='saffron-setup-v2',LBL={o:'Ready',c:'You’ll arrange',g:'Needed',u:'Let’s talk'};
+const PHM={};PH.forEach(p=>PHM[p.id]=p);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const opt=o=>{const i=o.lastIndexOf('|');return i<0?{l:o,s:''}:{l:o.slice(0,i),s:o.slice(i+1)}};
+const Q=[],QM={};S.forEach(s=>s.q.forEach(q=>{q.sec=s;q.pp=q.p||s.p;Q.push(q);QM[q.id]=q}));
+let A={};try{A=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){A={}}
+const scored=q=>q.k==='have'||(q.k==='one'&&q.o.some(o=>opt(o).s));
+const clean=(s,n)=>String(s==null?'':s).trim().replace(/\s+/g,' ').slice(0,n);
+function answered(q){if(clean(A[q.id+'__x'],1))return true;const v=A[q.id];if(v==null)return false;if(Array.isArray(v))return v.length>0;if(typeof v==='string')return v.trim()!=='';return true}
+function status(q){const v=A[q.id];
+if(q.k==='one'){if(v==null||!q.o[v])return null;return opt(q.o[v]).s||null}
+if(q.k==='have'){if(!Array.isArray(v)||!v.length)return null;const n=q.o.length;if(v.includes(n))return 'g';return v.length===n?'o':'c'}
+return null}
+function missing(q){const v=A[q.id]||[];return v.includes(q.o.length)?q.o:q.o.filter((_,i)=>!v.includes(i))}
+
+const F=document.getElementById('f'),L=document.getElementById('lad'),TK=document.getElementById('tk'),WA=document.getElementById('wa'),TX=document.getElementById('txt');
+function qHtml(q){const v=A[q.id],free=q.k==='text'||q.k==='num'||q.k==='long';
+let h='<div class="q" id="q-'+q.id+'"><div class="qh">'+(free?'<label class="qt" for="i-'+q.id+'">':'<span class="qt" id="l-'+q.id+'">')+q.t+(free?'</label>':'</span>')
++(q.p&&q.p!==q.sec.p?'<span class="chip">'+PHM[q.p].n+'</span>':'')+'<span class="tag" id="t-'+q.id+'"></span></div>'+(q.n?'<p class="qn">'+q.n+'</p>':'');
+if(q.k==='text'||q.k==='num')h+='<input class="in" id="i-'+q.id+'" name="'+q.id+'" '+(q.k==='num'?'type="number" inputmode="numeric" min="0"':'type="text"')+' placeholder="'+q.ph+'" autocomplete="off" value="'+esc(v||'')+'">';
+else if(q.k==='long')h+='<textarea class="in" id="i-'+q.id+'" name="'+q.id+'" rows="3" placeholder="'+q.ph+'">'+esc(v||'')+'</textarea>';
+else{const multi=q.k!=='one',ls=q.o.map(o=>opt(o).l);if(q.k==='have')ls.push('None of these yet');
+h+='<div class="opts" role="'+(multi?'group':'radiogroup')+'" aria-labelledby="l-'+q.id+'">'+ls.map((l,i)=>{const on=multi?(Array.isArray(v)&&v.includes(i)):v===i;
+return '<label class="op'+(q.k==='have'&&i===q.o.length?' none':'')+'"><input type="'+(multi?'checkbox':'radio')+'" name="'+q.id+'" value="'+i+'"'+(on?' checked':'')+'><span>'+l+'</span></label>'}).join('')+'</div>';
+if(q.x)h+='<input class="in ox" type="text" name="'+q.id+'__x" aria-label="'+q.t+' (type your own)" placeholder="'+q.x+'" autocomplete="off" value="'+esc(A[q.id+'__x']||'')+'">'}
+return h+'</div>'}
+function secHtml(s){const chip=s.p?'<span class="chip'+(s.p==='free'?' free':'')+'">'+PHM[s.p].n+'</span>':'';
+const body='<p class="why">'+s.w+'</p>'+s.q.map(qHtml).join('');
+if(s.later)return '<details class="sec" id="s-'+s.id+'"><summary><div class="sh">'+chip+'<span class="can">Can wait. Answer now or later.</span><span class="sc" id="c-'+s.id+'"></span></div><h2>'+s.t+'</h2><span class="more">Show '+s.q.length+' questions</span></summary>'+body+'</details>';
+return '<section class="sec" id="s-'+s.id+'"><div class="sh">'+chip+'<span class="sc" id="c-'+s.id+'"></span></div><h2>'+s.t+'</h2>'+body+'</section>'}
+F.innerHTML=S.map(secHtml).join('');
+
+function tag(q){const el=document.getElementById('t-'+q.id);if(!el)return;const s=status(q);el.dataset.s=s||'';el.textContent=s?(q.k==='have'&&s==='c'?'Partly there':LBL[s]):''}
+function secCount(s){const el=document.getElementById('c-'+s.id);if(!el)return;const n=s.q.filter(answered).length;el.textContent=n===s.q.length?'All answered':n+' of '+s.q.length+' answered'}
+function stats(pid){const qs=Q.filter(q=>q.pp===pid&&scored(q)),c={o:0,c:0,g:0,u:0,n:qs.length};qs.forEach(q=>{const s=status(q);if(s)c[s]++});return c}
+function meter(c){const w=k=>c.n?(c[k]/c.n*100).toFixed(1):0;return ['o','c','g','u'].map(k=>'<i class="'+k+'" style="width:'+w(k)+'%"></i>').join('')}
+function ladder(){const ans=Q.filter(answered).length;
+L.innerHTML='<h2>What’s ready</h2><p class="ls">'+ans+' of '+Q.length+' questions answered</p><ol>'+PH.map(p=>{const c=stats(p.id);
+return '<li><button type="button" data-go="'+p.id+'"><span class="ln">'+p.n+'</span><span class="ld">'+p.d+'</span><span class="mt" aria-hidden="true">'+meter(c)+'</span><span class="lc">'+c.o+' of '+c.n+' ready'+(c.g?' · '+c.g+' needed':'')+'</span></button></li>'}).join('')
++'</ol><p class="lg"><span><i class="o"></i>Ready</span><span><i class="c"></i>You’ll arrange</span><span><i class="g"></i>Needed</span><span><i class="u"></i>Let’s talk</span></p>';
+const all={o:0,c:0,g:0,u:0,n:0};PH.forEach(p=>{const c=stats(p.id);for(const k in all)all[k]+=c[k]});
+document.getElementById('mbt').textContent=ans+' of '+Q.length+' answered';document.getElementById('mbm').innerHTML=meter(all)}
+function items(kind){const out=[];Q.forEach(q=>{if(!scored(q)||status(q)!==kind)return;out.push({p:q.pp,t:q.k==='have'?q.a+missing(q).join(', '):q.a})});return out}
+function ansText(q){const v=A[q.id],x=clean(A[q.id+'__x'],300),arr=Array.isArray(v)?v:[];
+if(q.k==='have'){const none=arr.includes(q.o.length),m=arr.length&&!none?missing(q):[],got=arr.filter(i=>i<q.o.length).map(i=>q.o[i]);if(x)got.push(x);
+return (got.length?got.join(', '):'none yet')+(m.length?' (missing: '+m.join(', ')+')':'')}
+const t=q.k==='one'?(v!=null&&q.o[v]?opt(q.o[v]).l:''):q.k==='many'?arr.map(i=>q.o[i]).join(', '):clean(v,400);
+return [t,x].filter(Boolean).join(' + ')}
+function header(){const nm=(A.name||'').trim(),role=ansText(QM.role);
+const facts=[A.clients?A.clients+' clients':'',A.outlets?A.outlets+' outlets':'',(A.cities||[]).map(i=>QM.cities.o[i]).join(', ')].filter(Boolean).join(' · ');
+return {who:[nm,role].filter(Boolean).join(', '),facts}}
+const SKIP=['name','role','clients','outlets','cities'];
+function text(){const h=header(),out=['*Saffron setup answers*'];if(h.who)out.push(h.who);if(h.facts)out.push(h.facts);
+S.forEach(s=>{const rows=s.q.filter(q=>answered(q)&&!SKIP.includes(q.id)).map(q=>q.s+': '+ansText(q));if(rows.length)out.push('','*'+s.t+'*',...rows)});
+[['g','Still missing'],['c','We’ll arrange'],['u','Let’s discuss']].forEach(([k,t])=>{const it=items(k);if(it.length)out.push('','*'+t+'*',...it.map(i=>'- '+PHM[i.p].s+': '+i.t))});
+return out.join('\n')}
+function ticket(){const ans=Q.filter(answered).length,h=header(),d=new Date().toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});
+let x='<div class="tkh"><b>Setup ticket</b><span>'+esc(d)+'</span></div><div class="who">'+(h.who?'<b>'+esc(h.who)+'</b>':'')+(h.who&&h.facts?'<br>':'')+esc(h.facts)+'</div>';
+if(!ans){TK.innerHTML=x+'<p class="empty-t">Your ticket fills in as you answer.</p>';return}
+x+=PH.map(p=>{const c=stats(p.id),got=c.o+c.c+c.g+c.u;const w=!got?'Not answered':c.o===c.n?'Ready':c.o+' of '+c.n+' ready';
+return '<div class="tr"><span>'+p.n+'</span><span>'+w+'</span></div>'}).join('');
+const lists=[['g','Needed from you'],['c','You’ll arrange'],['u','Let’s talk it through']];let any=false;
+lists.forEach(([k,t])=>{const it=items(k);if(!it.length)return;any=true;
+x+='<h3><i class="'+k+'"></i>'+t+' ('+it.length+')</h3><ul>'+it.map(i=>'<li><span class="pc">'+PHM[i.p].s+'</span><span>'+esc(i.t)+'</span></li>').join('')+'</ul>'});
+if(!any)x+='<p class="empty-t">Nothing missing so far.</p>';
+TK.innerHTML=x}
+function refresh(){ladder();ticket();const t=text();TX.value=t;WA.href='https://wa.me/'+TO+'?text='+encodeURIComponent(t)}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(A))}catch(e){}}
+function update(q){save();tag(q);secCount(q.sec);refresh()}
+
+F.addEventListener('submit',e=>e.preventDefault());
+F.addEventListener('change',e=>{const t=e.target,q=QM[t.name];if(!q)return;
+if(t.type==='radio')A[q.id]=+t.value;
+else if(t.type==='checkbox'){const n=q.o.length,box=F.querySelectorAll('input[name="'+q.id+'"]');
+if(q.k==='have'&&t.checked){if(+t.value===n)box.forEach(b=>{b.checked=+b.value===n});else box.forEach(b=>{if(+b.value===n)b.checked=false})}
+A[q.id]=[...box].filter(b=>b.checked).map(b=>+b.value)}
+update(q)});
+F.addEventListener('input',e=>{const t=e.target,nm=t.name||'';if(nm.endsWith('__x')){const qx=QM[nm.slice(0,-3)];if(qx){A[nm]=t.value;update(qx)}return}const q=QM[nm];if(!q||!['text','num','long'].includes(q.k))return;A[q.id]=t.value;update(q)});
+L.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;const s=S.find(x=>x.p===b.dataset.go);if(!s)return;
+const el=document.getElementById('s-'+s.id);if(el.tagName==='DETAILS')el.open=true;
+el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})});
+const CP=document.getElementById('cp'),RS=document.getElementById('rs'),RAW=document.getElementById('raw');
+function flash(b,t,ms){const o=b.dataset.o||b.textContent;b.dataset.o=o;b.textContent=t;clearTimeout(b._t);b._t=setTimeout(()=>{b.textContent=o},ms||2200)}
+CP.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(text());flash(CP,'Copied')}catch(e){RAW.open=true;TX.focus();TX.select();flash(CP,'Copy the text below',3200)}});
+let armed=false;
+RS.addEventListener('click',()=>{if(!armed){armed=true;flash(RS,'Tap again to clear all',3000);setTimeout(()=>{armed=false},3000);return}
+armed=false;A={};save();F.innerHTML=S.map(secHtml).join('');Q.forEach(tag);S.forEach(secCount);refresh();RS.textContent=RS.dataset.o||'Start over';window.scrollTo({top:0})});
+Q.forEach(tag);S.forEach(secCount);refresh();
+}
+</script>
+</body>
+</html>
